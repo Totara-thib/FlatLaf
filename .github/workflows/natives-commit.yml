@@ -3,6 +3,9 @@
 name: Native Libraries Commit
 
 on:
+  push:
+    branches:
+      - tmp-ci-run
   workflow_dispatch:
     inputs:
       windows:
@@ -49,6 +52,7 @@ jobs:
           token: ${{ secrets.NATIVES_COMMIT_TOKEN || github.token }}
 
       - name: Check workflow runs
+        if: github.event_name == 'workflow_dispatch'
         env:
           WINDOWS: ${{ inputs.windows }}
           MACOS: ${{ inputs.macos }}
@@ -92,6 +96,7 @@ jobs:
           fi
 
       - name: Copy native libraries from artifacts
+        if: github.event_name == 'workflow_dispatch'
         env:
           WINDOWS: ${{ inputs.windows }}
           MACOS: ${{ inputs.macos }}
@@ -124,6 +129,7 @@ jobs:
           fi
 
       - name: Commit and push
+        if: github.event_name == 'workflow_dispatch'
         env:
           MESSAGE: ${{ inputs.message }}
         run: |

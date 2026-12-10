@@ -25,7 +25,6 @@ permissions:
 jobs:
   error-prone:
     runs-on: ubuntu-latest
-    if: github.repository == 'JFormDesigner/FlatLaf'
 
     steps:
       - uses: actions/checkout@v7.0.1

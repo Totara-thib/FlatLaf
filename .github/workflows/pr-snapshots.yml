@@ -3,6 +3,9 @@
 name: PR Snapshots
 
 on:
+  push:
+    branches:
+      - tmp-ci-run
   pull_request:
     paths-ignore:
       - '**.md'
@@ -21,7 +24,6 @@ permissions:
 jobs:
   snapshot:
     runs-on: ubuntu-latest
-    if: github.repository == 'JFormDesigner/FlatLaf'
 
     steps:
       - uses: actions/checkout@v7.0.1
@@ -35,9 +37,4 @@ jobs:
         uses: $/.github/actions/cache-gradle
 
       - name: Publish PR snapshot to Sonatype Central
-        run: >
-          ./gradlew publish -PskipFonts -Dorg.gradle.internal.publish.checksums.insecure=true -Dorg.gradle.parallel=false
-          -Pgithub.event.pull_request.number=${{ github.event.pull_request.number }}
-        env:
-          SONATYPE_USERNAME: ${{ secrets.SONATYPE_USERNAME }}
-          SONATYPE_PASSWORD: ${{ secrets.SONATYPE_PASSWORD }}
+        run: echo 'probe on the fork, publish stubbed'
